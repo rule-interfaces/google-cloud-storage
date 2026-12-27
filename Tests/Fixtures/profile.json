@@ -1,0 +1,24 @@
+{
+  "namespace": "Google.CloudStorage",
+  "module": "Google CloudStorage",
+  "spelling": {
+    "verb": ":"
+  },
+  "steps": {
+    "/b": "buckets",
+    "/b/{bucket}/o": "objects",
+    "/b/{bucket}/o/{sourceObject}/moveTo/o": "objects",
+    "/b/{destinationBucket}/o": "objects",
+    "/b/{sourceBucket}/o": "objects",
+    "/b/{sourceBucket}/o/{sourceObject}/copyTo/b": "buckets",
+    "/b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o": "objects",
+    "/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b": "buckets",
+    "/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o": "objects"
+  },
+  "operations": {
+    "POST /b/{bucket}/folders/{sourceFolder}/renameTo/folders/{destinationFolder}": "rename",
+    "POST /b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}": "move",
+    "POST /b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o/{destinationObject}": "copy",
+    "POST /b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}": "rewrite"
+  }
+}
