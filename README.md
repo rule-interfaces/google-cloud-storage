@@ -174,6 +174,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### `GoogleCloudStorageContracts.API.Buckets.Objects.Upload`
 
 - `create(bucket:_:_:)`: `POST /upload/storage/v1/b/{bucket}/o?uploadType=media`
+- `multipart(bucket:_:_:)`: `POST /upload/storage/v1/b/{bucket}/o?uploadType=multipart`
 
 ### `GoogleCloudStorageContracts.API.Buckets.Objects.ViewFullContext`
 
@@ -220,7 +221,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Left out
 
-- The `multipart` form of an upload (the metadata and the bytes in one `multipart/related` request): upload at once without metadata, or start a resumable upload, which takes it.
 - Cancelling a resumable upload (`DELETE` on the session's address): Google drops an unfinished session after a week.
 - Streaming: an upload takes the bytes of a part whole, and a download gives the bytes whole. A large object is sent and read in parts, with `Content-Range` and `Range`.
 - The XML API, and signed URLs.
@@ -229,6 +229,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 Uploads and downloads of an object, with the whole chain from `Google.CloudStorage.Path(api)`:
 
 - at once: `.bucket("b").objects.upload.create(.init(name: "a.txt"), .init(bytes, as: type))`;
+- at once with its metadata: `.bucket("b").objects.upload.multipart(query, .init(root: metadata, media: .init(type: type, content: bytes)))`;
 - resumable: `.bucket("b").objects.resumable.createReply(query, headers, metadata)` gives the session's address in `headers.location`, and `.resumable.objects.send(url:_:_:)` sends a part with `Content-Range`. The reply is the object once the upload is whole, and before that status 308 with the header `Range`, which says what Google has. A request with no bytes and `Content-Range: bytes */<total>` asks how far an upload got;
 - download: `.bucket("b").object("a.txt").download.media(query, .init(range: "bytes=0-1023"))`.
 

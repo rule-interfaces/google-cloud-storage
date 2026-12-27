@@ -80,6 +80,7 @@
     "POST /projects/{projectId}/hmacKeys": "projectId(_:).hmacKeys.create",
     "POST /resumable/upload/storage/v1/b/{bucket}/o": "bucket(_:).objects.resumable.create",
     "POST /upload/storage/v1/b/{bucket}/o": "bucket(_:).objects.upload.create",
+    "POST /upload/storage/v1/b/{bucket}/o?uploadType=multipart": "bucket(_:).objects.upload.multipart",
     "PUT /b/{bucket}": "bucket(_:).replace",
     "PUT /b/{bucket}/acl/{entity}": "bucket(_:).acl(_:).replace",
     "PUT /b/{bucket}/defaultObjectAcl/{entity}": "bucket(_:).defaultObjectAcl(_:).replace",
@@ -201,6 +202,18 @@
       "publicRead": "publicRead"
     },
     "Google.CloudStorage.API.Buckets.Objects.Upload.Request.CreateQuery.Projection": {
+      "full": "full",
+      "noAcl": "noAcl"
+    },
+    "Google.CloudStorage.API.Buckets.Objects.Upload.Request.MultipartQuery.PredefinedAcl": {
+      "authenticatedRead": "authenticatedRead",
+      "bucketOwnerFullControl": "bucketOwnerFullControl",
+      "bucketOwnerRead": "bucketOwnerRead",
+      "private": "private",
+      "projectPrivate": "projectPrivate",
+      "publicRead": "publicRead"
+    },
+    "Google.CloudStorage.API.Buckets.Objects.Upload.Request.MultipartQuery.Projection": {
       "full": "full",
       "noAcl": "noAcl"
     },
@@ -485,6 +498,9 @@
     "Google.CloudStorage.API.Buckets.Objects.Upload.Request.CreateQuery",
     "Google.CloudStorage.API.Buckets.Objects.Upload.Request.CreateQuery.PredefinedAcl",
     "Google.CloudStorage.API.Buckets.Objects.Upload.Request.CreateQuery.Projection",
+    "Google.CloudStorage.API.Buckets.Objects.Upload.Request.MultipartQuery",
+    "Google.CloudStorage.API.Buckets.Objects.Upload.Request.MultipartQuery.PredefinedAcl",
+    "Google.CloudStorage.API.Buckets.Objects.Upload.Request.MultipartQuery.Projection",
     "Google.CloudStorage.API.Buckets.Objects.ViewFullContext.Request.GetQuery",
     "Google.CloudStorage.API.Buckets.Operations.Request.AdvanceRelocateBucket",
     "Google.CloudStorage.API.Buckets.Operations.Request.ListQuery",
@@ -744,6 +760,7 @@
     "POST /projects/{projectId}/hmacKeys": "projects.hmacKeys.create(projectId:_:)",
     "POST /resumable/upload/storage/v1/b/{bucket}/o": "buckets.objects.resumable.create(bucket:_:_:_:)",
     "POST /upload/storage/v1/b/{bucket}/o": "buckets.objects.upload.create(bucket:_:_:)",
+    "POST /upload/storage/v1/b/{bucket}/o?uploadType=multipart": "buckets.objects.upload.multipart(bucket:_:_:)",
     "PUT /b/{bucket}": "buckets.replace(bucket:_:_:)",
     "PUT /b/{bucket}/acl/{entity}": "buckets.acl.replace(bucket:entity:_:_:)",
     "PUT /b/{bucket}/defaultObjectAcl/{entity}": "buckets.defaultObjectAcl.replace(bucket:entity:_:_:)",

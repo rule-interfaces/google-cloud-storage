@@ -35,7 +35,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Multipart"]),
         .package(
             url: "https://github.com/rule-codes/http-client",
             branch: "main",
@@ -92,6 +92,7 @@ let package = Package(
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router JSON", package: "http-router"),
+                .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),

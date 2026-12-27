@@ -9,6 +9,10 @@
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Download.Media.route", expected: 3) {
                 Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Download.Media.route)
             }
+            Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Multipart.route", expected: 3) {
+                Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Multipart.route)
+            }
+            Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Create.route", expected: 3) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Create.route) }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Get.route", expected: 4) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Get.route) }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Replace.route", expected: 4) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Replace.route) }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Update.route", expected: 4) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Update.route) }
@@ -26,7 +30,6 @@
             }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Get.route", expected: 4) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Get.route) }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Replace.route", expected: 4) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Replace.route) }
-            Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Create.route", expected: 3) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Create.route) }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Create.route", expected: 3) {
                 Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Create.route)
             }
@@ -85,11 +88,11 @@
                 Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Folders.RenameTo.Folders.Rename.route)
             }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Folders.Get.route", expected: 3) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Folders.Get.route) }
-            Self.record("GoogleCloudStorageContracts.API.Buckets.Folders.Delete.route", expected: 3) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Folders.Delete.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("GoogleCloudStorageContracts.API.Buckets.Folders.Delete.route", expected: 3) { Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Folders.Delete.route) }
             Self.record("GoogleCloudStorageContracts.API.Buckets.Folders.DeleteRecursive.route", expected: 4) {
                 Benchmark.consume(GoogleCloudStorageContracts.API.Buckets.Folders.DeleteRecursive.route)
             }

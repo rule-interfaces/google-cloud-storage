@@ -20,11 +20,11 @@ extension GoogleCloudStorageContracts.API.Buckets {
     public struct Objects: Objects.Interface, Sendable {
         public protocol Interface {
             var download: GoogleCloudStorageContracts.API.Buckets.Objects.Download { get }
+            var upload: GoogleCloudStorageContracts.API.Buckets.Objects.Upload { get }
             var acl: GoogleCloudStorageContracts.API.Buckets.Objects.Acl { get }
             var bulkRestore: GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore { get }
             var copyTo: GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo { get }
             var iam: GoogleCloudStorageContracts.API.Buckets.Objects.Iam { get }
-            var upload: GoogleCloudStorageContracts.API.Buckets.Objects.Upload { get }
             var resumable: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable { get }
             var moveTo: GoogleCloudStorageContracts.API.Buckets.Objects.MoveTo { get }
             var rewriteTo: GoogleCloudStorageContracts.API.Buckets.Objects.RewriteTo { get }

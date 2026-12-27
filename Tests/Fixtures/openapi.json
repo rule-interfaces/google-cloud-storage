@@ -5749,6 +5749,177 @@
       },
       "x-place": "/b/{bucket}/o/upload"
     },
+    "/upload/storage/v1/b/{bucket}/o?uploadType=multipart": {
+      "post": {
+        "description": "Stores a new object and metadata.",
+        "operationId": "multipart",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "path",
+            "description": "Name of the bucket in which to store the new object. Overrides the provided object metadata's bucket value, if any.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contentEncoding",
+            "in": "query",
+            "description": "If set, sets the contentEncoding property of the final object to this value. Setting this parameter is equivalent to setting the contentEncoding metadata property. This can be useful when uploading an object with uploadType=media to indicate the encoding of the content being uploaded.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ifGenerationMatch",
+            "in": "query",
+            "description": "Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object.",
+            "schema": {
+              "type": "string",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ifGenerationNotMatch",
+            "in": "query",
+            "description": "Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object.",
+            "schema": {
+              "type": "string",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ifMetagenerationMatch",
+            "in": "query",
+            "description": "Makes the operation conditional on whether the object's current metageneration matches the given value.",
+            "schema": {
+              "type": "string",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ifMetagenerationNotMatch",
+            "in": "query",
+            "description": "Makes the operation conditional on whether the object's current metageneration does not match the given value.",
+            "schema": {
+              "type": "string",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "kmsKeyName",
+            "in": "query",
+            "description": "Resource name of the Cloud KMS key, of the form projects/my-project/locations/global/keyRings/my-kr/cryptoKeys/my-key, that will be used to encrypt the object. Overrides the object metadata's kms_key_name value, if any.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Name of the object. Required when the object metadata is not otherwise provided. Overrides the object metadata's name value, if any. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "predefinedAcl",
+            "in": "query",
+            "description": "Apply a predefined set of access controls to this object.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "authenticatedRead",
+                "bucketOwnerFullControl",
+                "bucketOwnerRead",
+                "private",
+                "projectPrivate",
+                "publicRead"
+              ]
+            }
+          },
+          {
+            "name": "projection",
+            "in": "query",
+            "description": "Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "noAcl"
+              ]
+            }
+          },
+          {
+            "name": "userProject",
+            "in": "query",
+            "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/related": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metadata": {
+                    "$ref": "#/components/schemas/Object"
+                  },
+                  "media": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "metadata",
+                  "media"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/cloud-platform"
+            ]
+          },
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/devstorage.full_control"
+            ]
+          },
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/devstorage.read_write"
+            ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://storage.googleapis.com/"
+          }
+        ]
+      },
+      "x-place": "/b/{bucket}/o/upload"
+    },
     "/resumable/upload/storage/v1/b/{bucket}/o": {
       "post": {
         "description": "Stores a new object and metadata.",

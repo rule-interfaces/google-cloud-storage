@@ -1,31 +1,35 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.CloudStorage {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObjectCustomContextPayload: Hashable, Sendable, JSON.Coded {
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("extendedDataTypeUrl")
-        public var extendedDataTypeUrl: String?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var value: String?
+    public struct GoogleLongrunningOperation: Hashable, Sendable, JSON.Coded {
+        public var done: Bool?
+        public var error: Google.CloudStorage.GoogleRpcStatus?
+        public var kind: String?
+        public var metadata: [String: JSON]?
+        public var name: String?
+        public var response: [String: JSON]?
+        @Named("selfLink")
+        public var selfLink: String?
 
         public init(
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            extendedDataTypeUrl: String? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            value: String? = nil
+            done: Bool? = nil,
+            error: Google.CloudStorage.GoogleRpcStatus? = nil,
+            kind: String? = nil,
+            metadata: [String: JSON]? = nil,
+            name: String? = nil,
+            response: [String: JSON]? = nil,
+            selfLink: String? = nil
         ) {
-            self.createTime = createTime
-            self.extendedDataTypeUrl = extendedDataTypeUrl
-            self.updateTime = updateTime
-            self.value = value
+            self.done = done
+            self.error = error
+            self.kind = kind
+            self.metadata = metadata
+            self.name = name
+            self.response = response
+            self.selfLink = selfLink
         }
     }
 }

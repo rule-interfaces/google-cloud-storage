@@ -1,119 +1,138 @@
 public import Coder
 import Coder_Macros
 public import Form
+import Form_IETF_RFC_4648
 public import Form_Macros
 public import Google_CloudStorage_Types
 public import HTTP
-public import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_4648
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+import JSON_IETF_RFC_4648
+public import JSON_Macros
 
 extension GoogleCloudStorageContracts.API.Buckets.Objects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct Iam: Iam.Interface, Sendable {
         public protocol Interface {
-            func create(
+            var testPermissions: GoogleCloudStorageContracts.API.Buckets.Objects.Iam.TestPermissions { get }
+            func get(
                 bucket: String,
-                _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery,
-                _ request: HTTP.Body.Media
-            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object
+                object: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.GetQuery
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Policy
+            func replace(
+                bucket: String,
+                object: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.ReplaceQuery,
+                _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.Replace
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Policy
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload: HTTP.Interface {}
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam: HTTP.Interface {}
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Create: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "upload/storage/v1/b"
+        .get
+        "storage/v1/b"
         \.bucket
         "o"
-        HTTP.Query.Pair("uploadType", "media")
-        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.self)
-        HTTP.Body.Media.Coder()
+        \.object
+        "iam"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.GetQuery.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload {
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "storage/v1/b"
+        \.bucket
+        "o"
+        \.object
+        "iam"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.ReplaceQuery.self)
+        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.Replace.self)
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam {
     public enum Request {}
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("contentEncoding")
-        public var contentEncoding: String?
-        @Named("ifGenerationMatch")
-        public var ifGenerationMatch: Coder::Coder.Text<Int64>?
-        @Named("ifGenerationNotMatch")
-        public var ifGenerationNotMatch: Coder::Coder.Text<Int64>?
-        @Named("ifMetagenerationMatch")
-        public var ifMetagenerationMatch: Coder::Coder.Text<Int64>?
-        @Named("ifMetagenerationNotMatch")
-        public var ifMetagenerationNotMatch: Coder::Coder.Text<Int64>?
-        @Named("kmsKeyName")
-        public var kmsKeyName: String?
-        public var name: String?
-        @Named("predefinedAcl")
-        public var predefinedAcl: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.PredefinedAcl?
-        public var projection: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.Projection?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var generation: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
 
-        public init(
-            contentEncoding: String? = nil,
-            ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
-            ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-            ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
-            ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-            kmsKeyName: String? = nil,
-            name: String? = nil,
-            predefinedAcl: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.PredefinedAcl? = nil,
-            projection: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.Projection? = nil,
-            userProject: String? = nil
-        ) {
-            self.contentEncoding = contentEncoding
-            self.ifGenerationMatch = ifGenerationMatch
-            self.ifGenerationNotMatch = ifGenerationNotMatch
-            self.ifMetagenerationMatch = ifMetagenerationMatch
-            self.ifMetagenerationNotMatch = ifMetagenerationNotMatch
-            self.kmsKeyName = kmsKeyName
-            self.name = name
-            self.predefinedAcl = predefinedAcl
-            self.projection = projection
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+            self.generation = generation
             self.userProject = userProject
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.PredefinedAcl {
-    public var description: String { rawValue }
-}
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var generation: Coder::Coder.Text<Int64>?
+        @Named("userProject")
+        public var userProject: String?
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.Projection {
-    public var description: String { rawValue }
-}
-
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery {
-    public enum PredefinedAcl: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case authenticatedRead
-        case bucketOwnerFullControl
-        case bucketOwnerRead
-        case `private`
-        case projectPrivate
-        case publicRead
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+            self.generation = generation
+            self.userProject = userProject
+        }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery {
-    public enum Projection: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case full
-        case noAcl
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var bindings: [GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.Replace.Bindings]?
+        public var etag: IETF.RFC.`4648`.Base64.Bytes?
+        public var kind: String?
+        @Named("resourceId")
+        public var resourceId: String?
+        public var version: Int32?
+
+        public init(
+            bindings: [GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.Replace.Bindings]? = nil,
+            etag: IETF.RFC.`4648`.Base64.Bytes? = nil,
+            kind: String? = nil,
+            resourceId: String? = nil,
+            version: Int32? = nil
+        ) {
+            self.bindings = bindings
+            self.etag = etag
+            self.kind = kind
+            self.resourceId = resourceId
+            self.version = version
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Objects.Iam.Request.Replace {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Bindings: Hashable, Sendable, JSON.Coded {
+        public var condition: Google.CloudStorage.Expr?
+        public var members: [String]?
+        public var role: String?
+
+        public init(condition: Google.CloudStorage.Expr? = nil, members: [String]? = nil, role: String? = nil) {
+            self.condition = condition
+            self.members = members
+            self.role = role
+        }
     }
 }
