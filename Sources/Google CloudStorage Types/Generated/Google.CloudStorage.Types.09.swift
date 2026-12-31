@@ -16,6 +16,7 @@ extension Google.CloudStorage {
         @Named("totalBytesRewritten")
         public var totalBytesRewritten: Coder::Coder.Text<Int64>?
 
+        @inline(never)
         public init(
             done: Bool? = nil,
             kind: String? = nil,

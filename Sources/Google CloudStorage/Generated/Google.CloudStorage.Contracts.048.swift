@@ -1,39 +1,32 @@
-public import Coder
 public import Google_CloudStorage_Types
-public import IETF_RFC_3339
+public import HTTP
+public import HTTP_Router_Reply
 
 extension Google.CloudStorage.Path.Bucket.Objects {
-    public struct BulkRestore: Sendable {
+    public struct Resumable: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
     }
 }
 
 extension Google.CloudStorage.Path.Bucket.Objects {
-    public var bulkRestore: Google.CloudStorage.Path.Bucket.Objects.BulkRestore { .init(contract: contract, bucket: bucket) }
+    public var resumable: Google.CloudStorage.Path.Bucket.Objects.Resumable { .init(contract: contract, bucket: bucket) }
 }
 
-extension Google.CloudStorage.Path.Bucket.Objects.BulkRestore {
+extension Google.CloudStorage.Path.Bucket.Objects.Resumable {
     public func create(
-        allowOverwrite: Bool? = nil,
-        copySourceAcl: Bool? = nil,
-        createdAfterTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        createdBeforeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        matchGlobs: [String]? = nil,
-        softDeletedAfterTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        softDeletedBeforeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation {
-        try await self.contract.buckets.objects.bulkRestore.create(
-            bucket: self.bucket,
-            GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request.Create(
-                allowOverwrite: allowOverwrite,
-                copySourceAcl: copySourceAcl,
-                createdAfterTime: createdAfterTime,
-                createdBeforeTime: createdBeforeTime,
-                matchGlobs: matchGlobs,
-                softDeletedAfterTime: softDeletedAfterTime,
-                softDeletedBeforeTime: softDeletedBeforeTime
-            )
-        )
+        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Request.CreateQuery,
+        _ headers: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Request.CreateHeaders,
+        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Request.Create
+    ) async throws(Google.CloudStorage.Failure) {
+        _ = try await self.contract.buckets.objects.resumable.create(bucket: self.bucket, query, headers, request)
+    }
+
+    public func createReply(
+        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Request.CreateQuery,
+        _ headers: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Request.CreateHeaders,
+        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Request.Create
+    ) async throws(Google.CloudStorage.Failure) -> HTTP.Reply.Message<GoogleCloudStorageContracts.API.Buckets.Objects.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing> {
+        try await self.contract.buckets.objects.resumable.create(bucket: self.bucket, query, headers, request)
     }
 }

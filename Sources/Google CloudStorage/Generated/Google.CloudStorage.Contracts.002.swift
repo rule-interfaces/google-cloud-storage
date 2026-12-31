@@ -84,6 +84,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
         public var projection: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.MultipartQuery.Projection?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
         public init(
             contentEncoding: String? = nil,
@@ -95,7 +96,8 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
             name: String? = nil,
             predefinedAcl: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.MultipartQuery.PredefinedAcl? = nil,
             projection: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.MultipartQuery.Projection? = nil,
-            userProject: String? = nil
+            userProject: String? = nil,
+            fields: String? = nil
         ) {
             self.contentEncoding = contentEncoding
             self.ifGenerationMatch = ifGenerationMatch
@@ -107,6 +109,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
             self.predefinedAcl = predefinedAcl
             self.projection = projection
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }
@@ -132,6 +135,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
         public var projection: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.Projection?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
         public init(
             contentEncoding: String? = nil,
@@ -143,7 +147,8 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
             name: String? = nil,
             predefinedAcl: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.PredefinedAcl? = nil,
             projection: GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request.CreateQuery.Projection? = nil,
-            userProject: String? = nil
+            userProject: String? = nil,
+            fields: String? = nil
         ) {
             self.contentEncoding = contentEncoding
             self.ifGenerationMatch = ifGenerationMatch
@@ -155,6 +160,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Upload.Request {
             self.predefinedAcl = predefinedAcl
             self.projection = projection
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }

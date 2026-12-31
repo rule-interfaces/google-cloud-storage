@@ -1,49 +1,50 @@
-public import Coder
 public import Google_CloudStorage_Types
-public import IETF_RFC_3339
 
 extension Google.CloudStorage.Path.Bucket {
-    public struct ManagedFolders: Sendable {
+    public struct NotificationConfigs: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
     }
 }
 
 extension Google.CloudStorage.Path.Bucket {
-    public var managedFolders: Google.CloudStorage.Path.Bucket.ManagedFolders { .init(contract: contract, bucket: bucket) }
+    public var notificationConfigs: Google.CloudStorage.Path.Bucket.NotificationConfigs { .init(contract: contract, bucket: bucket) }
 }
 
-extension Google.CloudStorage.Path.Bucket.ManagedFolders {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil, prefix: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ManagedFolders {
-        try await self.contract.buckets.managedFolders.list(
+extension Google.CloudStorage.Path.Bucket.NotificationConfigs {
+    public func list(userProject: String? = nil, fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Notifications {
+        try await self.contract.buckets.notificationConfigs.list(
             bucket: self.bucket,
-            GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, prefix: prefix)
+            GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.ListQuery(userProject: userProject, fields: fields)
         )
     }
 
     public func create(
-        bucket: String? = nil,
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        userProject: String? = nil,
+        fields: String? = nil,
+        customAttributes: [String: String]? = nil,
+        etag: String? = nil,
+        eventTypes: [String]? = nil,
         id: String? = nil,
         kind: String? = nil,
-        metageneration: Coder::Coder.Text<Int64>? = nil,
-        name: String? = nil,
-        rapidCacheConfig: Google.CloudStorage.RapidCacheConfig? = nil,
+        objectNamePrefix: String? = nil,
+        payloadFormat: String? = nil,
         selfLink: String? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ManagedFolder {
-        try await self.contract.buckets.managedFolders.create(
+        topic: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Notification {
+        try await self.contract.buckets.notificationConfigs.create(
             bucket: self.bucket,
-            GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.Create(
-                bucket: bucket,
-                createTime: createTime,
+            GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.CreateQuery(userProject: userProject, fields: fields),
+            GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.Create(
+                customAttributes: customAttributes,
+                etag: etag,
+                eventTypes: eventTypes,
                 id: id,
                 kind: kind,
-                metageneration: metageneration,
-                name: name,
-                rapidCacheConfig: rapidCacheConfig,
+                objectNamePrefix: objectNamePrefix,
+                payloadFormat: payloadFormat,
                 selfLink: selfLink,
-                updateTime: updateTime
+                topic: topic
             )
         )
     }

@@ -72,6 +72,7 @@ extension Google.CloudStorage {
         @Named("zonalAvailabilityInfo")
         public var zonalAvailabilityInfo: Google.CloudStorage.Object.ZonalAvailabilityInfo?
 
+        @inline(never)
         public init(
             acl: [Google.CloudStorage.ObjectAccessControl]? = nil,
             bucket: String? = nil,

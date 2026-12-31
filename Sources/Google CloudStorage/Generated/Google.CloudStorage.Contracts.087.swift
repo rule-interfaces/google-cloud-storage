@@ -1,12 +1,13 @@
 public import Google_CloudStorage_Types
 
 extension Google.CloudStorage.Path.SourceBucket {
-    public struct Objects: Sendable {
+    public struct SourceObject: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let sourceBucket: String
+        package let sourceObject: String
     }
 }
 
 extension Google.CloudStorage.Path.SourceBucket {
-    public var objects: Google.CloudStorage.Path.SourceBucket.Objects { .init(contract: contract, sourceBucket: sourceBucket) }
+    public func sourceObject(_ sourceObject: String) -> Google.CloudStorage.Path.SourceBucket.SourceObject { .init(contract: contract, sourceBucket: sourceBucket, sourceObject: sourceObject) }
 }

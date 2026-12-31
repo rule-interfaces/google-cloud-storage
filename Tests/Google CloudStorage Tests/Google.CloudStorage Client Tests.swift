@@ -128,7 +128,7 @@
             let storage = try Self.storage(answering: record) { _ in
                 HTTP.Router.Response(status: .partialContent, headers: [], content: Self.bytes("Hell"))
             }
-            let bytes = try await storage.bucket("b").object("folder/a.txt").download.media(.init(), .init(range: "bytes=0-3"))
+            let bytes = try await storage.bucket("b").object("folder/a.txt").download.media(range: "bytes=0-3")
             #expect(bytes == Self.bytes("Hell"))
             let request = try #require(record.asked.withLock { $0.first })
             #expect(request.method == .get)

@@ -149,10 +149,12 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request {
         public var generation: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
-        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil, fields: String? = nil) {
             self.generation = generation
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }
@@ -163,10 +165,12 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request {
         public var generation: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
-        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil, fields: String? = nil) {
             self.generation = generation
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }
@@ -229,10 +233,12 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request {
         public var generation: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
-        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil, fields: String? = nil) {
             self.generation = generation
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }
@@ -309,10 +315,12 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request {
         public var generation: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
-        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil, fields: String? = nil) {
             self.generation = generation
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }
@@ -323,10 +331,12 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request {
         public var generation: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
-        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil) {
+        public init(generation: Coder::Coder.Text<Int64>? = nil, userProject: String? = nil, fields: String? = nil) {
             self.generation = generation
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }

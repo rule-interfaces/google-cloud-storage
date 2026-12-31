@@ -33,6 +33,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -85,6 +93,14 @@
             "in": "path",
             "description": "Name of the parent bucket.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -149,6 +165,14 @@
             "in": "path",
             "description": "Name of the parent bucket.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -226,6 +250,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -278,6 +310,14 @@
             "in": "path",
             "description": "Name of the parent bucket.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -346,6 +386,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -409,6 +457,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -463,6 +519,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -581,6 +645,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -640,6 +712,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -685,6 +765,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -791,6 +879,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -915,6 +1011,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1099,6 +1203,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1168,6 +1280,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1213,6 +1333,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1272,6 +1400,14 @@
             "name": "prefix",
             "in": "query",
             "description": "An optional prefix used for permission check. It is useful when the caller only has storage.objects.list permission under a specific prefix.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1395,6 +1531,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1510,6 +1654,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1584,6 +1736,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1627,6 +1787,14 @@
             "in": "path",
             "description": "Name of the bucket to be moved.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1716,6 +1884,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1779,6 +1955,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1856,6 +2040,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1910,6 +2102,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2028,6 +2228,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -2105,6 +2313,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2150,6 +2366,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2230,6 +2454,14 @@
             "schema": {
               "type": "string",
               "format": "int64"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2379,6 +2611,14 @@
               "type": "string",
               "format": "int64"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2475,6 +2715,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2537,6 +2785,14 @@
             "description": "If true, any parent folder which doesn't exist will be created automatically.",
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2630,6 +2886,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2700,6 +2964,14 @@
             "in": "path",
             "description": "The managed folder name/path.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2857,6 +3129,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -2940,6 +3220,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3009,6 +3297,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3089,6 +3385,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3141,6 +3445,14 @@
             "in": "path",
             "description": "Name of the bucket containing the managed folder.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3229,6 +3541,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3300,6 +3620,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3422,6 +3750,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3482,6 +3818,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3576,6 +3920,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3648,6 +4000,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3802,6 +4162,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3879,6 +4247,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3945,6 +4321,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3993,6 +4377,14 @@
             "in": "path",
             "description": "Name of the bucket in which the object resides.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -4119,6 +4511,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -4330,6 +4730,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -4473,6 +4881,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -4626,6 +5042,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -4875,6 +5299,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -5118,6 +5550,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5196,6 +5636,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -5374,6 +5822,14 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5522,6 +5978,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -5674,6 +6138,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -5858,6 +6330,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -6026,6 +6506,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -6314,6 +6802,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6448,6 +6944,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -6672,6 +7176,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -6766,6 +7278,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6855,6 +7375,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request. Required for Requester Pays buckets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -7030,6 +7558,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7110,6 +7646,14 @@
             "name": "pageToken",
             "in": "query",
             "description": "A previously-returned page token representing part of the larger set of results to view.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -7213,6 +7757,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7280,6 +7832,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7335,6 +7895,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -7402,6 +7970,14 @@
             "name": "userProject",
             "in": "query",
             "description": "The project to be billed for this request.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -7518,6 +8094,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7584,6 +8168,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7636,6 +8228,14 @@
             "in": "path",
             "description": "The ID of the requested Rapid Cache instance.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -7700,6 +8300,14 @@
             "in": "path",
             "description": "The ID of the requested Rapid Cache instance.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -7777,6 +8385,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7829,6 +8445,14 @@
             "in": "path",
             "description": "Name of the parent bucket.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }

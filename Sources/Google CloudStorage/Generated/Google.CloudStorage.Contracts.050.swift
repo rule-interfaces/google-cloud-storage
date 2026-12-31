@@ -1,55 +1,51 @@
-public import Coder
 public import Google_CloudStorage_Types
-public import Google_Protocol_Buffers
-public import IETF_RFC_3339
 
 extension Google.CloudStorage.Path.Bucket {
-    public struct AnywhereCaches: Sendable {
+    public struct Acl: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
     }
 }
 
 extension Google.CloudStorage.Path.Bucket {
-    public var anywhereCaches: Google.CloudStorage.Path.Bucket.AnywhereCaches { .init(contract: contract, bucket: bucket) }
+    public var acl: Google.CloudStorage.Path.Bucket.Acl { .init(contract: contract, bucket: bucket) }
 }
 
-extension Google.CloudStorage.Path.Bucket.AnywhereCaches {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCaches {
-        try await self.contract.buckets.anywhereCaches.list(bucket: self.bucket, GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.ListQuery(pageSize: pageSize, pageToken: pageToken))
+extension Google.CloudStorage.Path.Bucket.Acl {
+    public func list(userProject: String? = nil, fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControls {
+        try await self.contract.buckets.acl.list(bucket: self.bucket, GoogleCloudStorageContracts.API.Buckets.Acl.Request.ListQuery(userProject: userProject, fields: fields))
     }
 
     public func create(
-        admissionPolicy: String? = nil,
-        anywhereCacheId: String? = nil,
+        userProject: String? = nil,
+        fields: String? = nil,
         bucket: String? = nil,
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        domain: String? = nil,
+        email: String? = nil,
+        entity: String? = nil,
+        entityId: String? = nil,
+        etag: String? = nil,
         id: String? = nil,
-        ingestOnWrite: Bool? = nil,
         kind: String? = nil,
-        pendingUpdate: Bool? = nil,
-        selfLink: String? = nil,
-        state: String? = nil,
-        ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        zone: String? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation {
-        try await self.contract.buckets.anywhereCaches.create(
+        projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create.ProjectTeam? = nil,
+        role: String? = nil,
+        selfLink: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl {
+        try await self.contract.buckets.acl.create(
             bucket: self.bucket,
-            GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.Create(
-                admissionPolicy: admissionPolicy,
-                anywhereCacheId: anywhereCacheId,
+            GoogleCloudStorageContracts.API.Buckets.Acl.Request.CreateQuery(userProject: userProject, fields: fields),
+            GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create(
                 bucket: bucket,
-                createTime: createTime,
+                domain: domain,
+                email: email,
+                entity: entity,
+                entityId: entityId,
+                etag: etag,
                 id: id,
-                ingestOnWrite: ingestOnWrite,
                 kind: kind,
-                pendingUpdate: pendingUpdate,
-                selfLink: selfLink,
-                state: state,
-                ttl: ttl,
-                updateTime: updateTime,
-                zone: zone
+                projectTeam: projectTeam,
+                role: role,
+                selfLink: selfLink
             )
         )
     }

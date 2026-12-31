@@ -1,7 +1,11 @@
 public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import Google_CloudStorage_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import IETF_RFC_3339
@@ -17,6 +21,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects {
         public protocol Interface {
             func create(
                 bucket: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request.CreateQuery,
                 _ request: GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request.Create
             ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation
         }
@@ -32,12 +37,24 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Create: HT
         "storage/v1/b"
         \.bucket
         "o/bulkRestore"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request.CreateQuery.self)
         HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request.Create.self)
     }
 }
 
 extension GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore {
     public enum Request {}
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleCloudStorageContracts.API.Buckets.Objects.BulkRestore.Request {

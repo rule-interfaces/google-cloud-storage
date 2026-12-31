@@ -1,7 +1,7 @@
 public import Google_CloudStorage_Types
 
-extension Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo {
-    public struct DestinationBucket: Sendable {
+extension Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo.DestinationBucket {
+    public struct Objects: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let sourceBucket: String
         package let sourceObject: String
@@ -9,8 +9,8 @@ extension Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo {
     }
 }
 
-extension Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo {
-    public func destinationBucket(_ destinationBucket: String) -> Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo.DestinationBucket {
+extension Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo.DestinationBucket {
+    public var objects: Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo.DestinationBucket.Objects {
         .init(contract: contract, sourceBucket: sourceBucket, sourceObject: sourceObject, destinationBucket: destinationBucket)
     }
 }

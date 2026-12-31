@@ -1,37 +1,38 @@
 public import Google_CloudStorage_Types
+public import IETF_RFC_4648
 
-extension Google.CloudStorage.Path.Bucket.Acl {
-    public struct Item: Sendable {
+extension Google.CloudStorage.Path.Bucket {
+    public struct Iam: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
-        package let entity: String
     }
 }
 
-extension Google.CloudStorage.Path.Bucket.Acl {
-    public func callAsFunction(_ entity: String) -> Google.CloudStorage.Path.Bucket.Acl.Item { .init(contract: contract, bucket: bucket, entity: entity) }
+extension Google.CloudStorage.Path.Bucket {
+    public var iam: Google.CloudStorage.Path.Bucket.Iam { .init(contract: contract, bucket: bucket) }
 }
 
-extension Google.CloudStorage.Path.Bucket.Acl.Item {
-    public func get(userProject: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl {
-        try await self.contract.buckets.acl.get(bucket: self.bucket, entity: self.entity, GoogleCloudStorageContracts.API.Buckets.Acl.Request.GetQuery(userProject: userProject))
+extension Google.CloudStorage.Path.Bucket.Iam {
+    public func get(optionsRequestedPolicyVersion: Int32? = nil, userProject: String? = nil, fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Policy {
+        try await self.contract.buckets.iam.get(
+            bucket: self.bucket,
+            GoogleCloudStorageContracts.API.Buckets.Iam.Request.GetQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion, userProject: userProject, fields: fields)
+        )
     }
 
     public func replace(
-        _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.ReplaceQuery,
-        _ request: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Replace
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl {
-        try await self.contract.buckets.acl.replace(bucket: self.bucket, entity: self.entity, query, request)
-    }
-
-    public func update(
-        _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.UpdateQuery,
-        _ request: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Update
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl {
-        try await self.contract.buckets.acl.update(bucket: self.bucket, entity: self.entity, query, request)
-    }
-
-    public func delete(userProject: String? = nil) async throws(Google.CloudStorage.Failure) {
-        try await self.contract.buckets.acl.delete(bucket: self.bucket, entity: self.entity, GoogleCloudStorageContracts.API.Buckets.Acl.Request.DeleteQuery(userProject: userProject))
+        userProject: String? = nil,
+        fields: String? = nil,
+        bindings: [GoogleCloudStorageContracts.API.Buckets.Iam.Request.Replace.Bindings]? = nil,
+        etag: IETF.RFC.`4648`.Base64.Bytes? = nil,
+        kind: String? = nil,
+        resourceId: String? = nil,
+        version: Int32? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Policy {
+        try await self.contract.buckets.iam.replace(
+            bucket: self.bucket,
+            GoogleCloudStorageContracts.API.Buckets.Iam.Request.ReplaceQuery(userProject: userProject, fields: fields),
+            GoogleCloudStorageContracts.API.Buckets.Iam.Request.Replace(bindings: bindings, etag: etag, kind: kind, resourceId: resourceId, version: version)
+        )
     }
 }

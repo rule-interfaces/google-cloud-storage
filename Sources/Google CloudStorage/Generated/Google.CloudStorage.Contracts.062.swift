@@ -1,57 +1,111 @@
 public import Coder
 public import Google_CloudStorage_Types
-public import Google_Protocol_Buffers
-public import IETF_RFC_3339
 
 extension Google.CloudStorage.Path.Bucket {
-    public struct RapidCaches: Sendable {
+    public struct Object: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
+        package let object: String
     }
 }
 
 extension Google.CloudStorage.Path.Bucket {
-    public var rapidCaches: Google.CloudStorage.Path.Bucket.RapidCaches { .init(contract: contract, bucket: bucket) }
+    public func object(_ object: String) -> Google.CloudStorage.Path.Bucket.Object { .init(contract: contract, bucket: bucket, object: object) }
 }
 
-extension Google.CloudStorage.Path.Bucket.RapidCaches {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.RapidCaches {
-        try await self.contract.buckets.rapidCaches.list(bucket: self.bucket, GoogleCloudStorageContracts.API.Buckets.RapidCaches.Request.ListQuery(pageSize: pageSize, pageToken: pageToken))
+extension Google.CloudStorage.Path.Bucket.Object {
+    public func get(
+        generation: Coder::Coder.Text<Int64>? = nil,
+        ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
+        ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
+        ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
+        ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
+        projection: GoogleCloudStorageContracts.API.Buckets.Objects.Request.GetQuery.Projection? = nil,
+        restoreToken: String? = nil,
+        softDeleted: Bool? = nil,
+        userProject: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
+        try await self.contract.buckets.objects.get(
+            bucket: self.bucket,
+            object: self.object,
+            GoogleCloudStorageContracts.API.Buckets.Objects.Request.GetQuery(
+                generation: generation,
+                ifGenerationMatch: ifGenerationMatch,
+                ifGenerationNotMatch: ifGenerationNotMatch,
+                ifMetagenerationMatch: ifMetagenerationMatch,
+                ifMetagenerationNotMatch: ifMetagenerationNotMatch,
+                projection: projection,
+                restoreToken: restoreToken,
+                softDeleted: softDeleted,
+                userProject: userProject,
+                fields: fields
+            )
+        )
     }
 
-    public func create(
-        admissionPolicy: String? = nil,
-        bucket: String? = nil,
-        cacheType: String? = nil,
-        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        id: String? = nil,
-        ingestOnWrite: Bool? = nil,
-        kind: String? = nil,
-        pendingUpdate: Bool? = nil,
-        rapidCacheId: String? = nil,
-        selfLink: String? = nil,
-        state: String? = nil,
-        ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        zone: String? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation {
-        try await self.contract.buckets.rapidCaches.create(
+    public func replace(
+        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Request.ReplaceQuery,
+        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Request.Replace
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
+        try await self.contract.buckets.objects.replace(bucket: self.bucket, object: self.object, query, request)
+    }
+
+    public func update(
+        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Request.UpdateQuery,
+        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Request.Update
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
+        try await self.contract.buckets.objects.update(bucket: self.bucket, object: self.object, query, request)
+    }
+
+    public func delete(
+        generation: Coder::Coder.Text<Int64>? = nil,
+        ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
+        ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
+        ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
+        ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
+        userProject: String? = nil
+    ) async throws(Google.CloudStorage.Failure) {
+        try await self.contract.buckets.objects.delete(
             bucket: self.bucket,
-            GoogleCloudStorageContracts.API.Buckets.RapidCaches.Request.Create(
-                admissionPolicy: admissionPolicy,
-                bucket: bucket,
-                cacheType: cacheType,
-                createTime: createTime,
-                id: id,
-                ingestOnWrite: ingestOnWrite,
-                kind: kind,
-                pendingUpdate: pendingUpdate,
-                rapidCacheId: rapidCacheId,
-                selfLink: selfLink,
-                state: state,
-                ttl: ttl,
-                updateTime: updateTime,
-                zone: zone
+            object: self.object,
+            GoogleCloudStorageContracts.API.Buckets.Objects.Request.DeleteQuery(
+                generation: generation,
+                ifGenerationMatch: ifGenerationMatch,
+                ifGenerationNotMatch: ifGenerationNotMatch,
+                ifMetagenerationMatch: ifMetagenerationMatch,
+                ifMetagenerationNotMatch: ifMetagenerationNotMatch,
+                userProject: userProject
+            )
+        )
+    }
+
+    public func restore(
+        generation: Coder::Coder.Text<Int64>,
+        copySourceAcl: Bool? = nil,
+        ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
+        ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
+        ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
+        ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
+        projection: GoogleCloudStorageContracts.API.Buckets.Objects.Request.RestoreQuery.Projection? = nil,
+        restoreToken: String? = nil,
+        userProject: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
+        try await self.contract.buckets.objects.restore(
+            bucket: self.bucket,
+            object: self.object,
+            GoogleCloudStorageContracts.API.Buckets.Objects.Request.RestoreQuery(
+                generation: generation,
+                copySourceAcl: copySourceAcl,
+                ifGenerationMatch: ifGenerationMatch,
+                ifGenerationNotMatch: ifGenerationNotMatch,
+                ifMetagenerationMatch: ifMetagenerationMatch,
+                ifMetagenerationNotMatch: ifMetagenerationNotMatch,
+                projection: projection,
+                restoreToken: restoreToken,
+                userProject: userProject,
+                fields: fields
             )
         )
     }

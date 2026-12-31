@@ -1,251 +1,180 @@
-public import Coder
 import Coder_Macros
 public import Form
-import Form_IETF_RFC_3339
 public import Form_Macros
 public import Google_CloudStorage_Types
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GoogleCloudStorageContracts.API.Buckets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ManagedFolders: ManagedFolders.Interface, Sendable {
+    public struct NotificationConfigs: NotificationConfigs.Interface, Sendable {
         public protocol Interface {
-            var iam: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Iam { get }
             func get(
                 bucket: String,
-                managedFolder: String,
-                _ query: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.GetQuery
-            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ManagedFolder
-            func update(
+                notification: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.GetQuery
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Notification
+            func delete(bucket: String, notification: String, _ query: GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.DeleteQuery) async throws(Google.CloudStorage.Failure)
+            func list(
                 bucket: String,
-                managedFolder: String,
-                _ query: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.UpdateQuery,
-                _ request: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.Update
-            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ManagedFolder
-            func delete(bucket: String, managedFolder: String, _ query: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.DeleteQuery) async throws(Google.CloudStorage.Failure)
-            func list(bucket: String, _ query: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.ListQuery) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ManagedFolders
-            func create(bucket: String, _ request: GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.Create) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ManagedFolder
+                _ query: GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.ListQuery
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Notifications
+            func create(
+                bucket: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.CreateQuery,
+                _ request: GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.Create
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Notification
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders: HTTP.Interface {}
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs: HTTP.Interface {}
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Get: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "storage/v1/b"
         \.bucket
-        "managedFolders"
-        \.managedFolder
-        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.GetQuery.self)
+        "notificationConfigs"
+        \.notification
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.GetQuery.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "storage/v1/b"
-        \.bucket
-        "managedFolders"
-        \.managedFolder
-        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.UpdateQuery.self)
-        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.Update.self)
-    }
-}
-
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Delete: HTTP.Acknowledged {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "storage/v1/b"
         \.bucket
-        "managedFolders"
-        \.managedFolder
-        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.DeleteQuery.self)
+        "notificationConfigs"
+        \.notification
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.DeleteQuery.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.List: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "storage/v1/b"
         \.bucket
-        "managedFolders"
-        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.ListQuery.self)
+        "notificationConfigs"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.ListQuery.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Create: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "storage/v1/b"
         \.bucket
-        "managedFolders"
-        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request.Create.self)
+        "notificationConfigs"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.CreateQuery.self)
+        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.Create.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs {
     public enum Request {}
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        @Named("ifMetagenerationMatch")
-        public var ifMetagenerationMatch: Coder::Coder.Text<Int64>?
-        @Named("ifMetagenerationNotMatch")
-        public var ifMetagenerationNotMatch: Coder::Coder.Text<Int64>?
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
 
-        public init(ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil, ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil) {
-            self.ifMetagenerationMatch = ifMetagenerationMatch
-            self.ifMetagenerationNotMatch = ifMetagenerationNotMatch
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
-        @Named("ifMetagenerationMatch")
-        public var ifMetagenerationMatch: Coder::Coder.Text<Int64>?
-        @Named("ifMetagenerationNotMatch")
-        public var ifMetagenerationNotMatch: Coder::Coder.Text<Int64>?
-
-        public init(ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil, ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil) {
-            self.ifMetagenerationMatch = ifMetagenerationMatch
-            self.ifMetagenerationNotMatch = ifMetagenerationNotMatch
-        }
-    }
-}
-
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var bucket: String?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var id: String?
-        public var kind: String?
-        public var metageneration: Coder::Coder.Text<Int64>?
-        public var name: String?
-        @Named("rapidCacheConfig")
-        public var rapidCacheConfig: Google.CloudStorage.RapidCacheConfig?
-        @Named("selfLink")
-        public var selfLink: String?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-
-        public init(
-            bucket: String? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            id: String? = nil,
-            kind: String? = nil,
-            metageneration: Coder::Coder.Text<Int64>? = nil,
-            name: String? = nil,
-            rapidCacheConfig: Google.CloudStorage.RapidCacheConfig? = nil,
-            selfLink: String? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.bucket = bucket
-            self.createTime = createTime
-            self.id = id
-            self.kind = kind
-            self.metageneration = metageneration
-            self.name = name
-            self.rapidCacheConfig = rapidCacheConfig
-            self.selfLink = selfLink
-            self.updateTime = updateTime
-        }
-    }
-}
-
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        @Named("allowNonEmpty")
-        public var allowNonEmpty: Bool?
-        @Named("ifMetagenerationMatch")
-        public var ifMetagenerationMatch: Coder::Coder.Text<Int64>?
-        @Named("ifMetagenerationNotMatch")
-        public var ifMetagenerationNotMatch: Coder::Coder.Text<Int64>?
+        @Named("userProject")
+        public var userProject: String?
 
-        public init(allowNonEmpty: Bool? = nil, ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil, ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil) {
-            self.allowNonEmpty = allowNonEmpty
-            self.ifMetagenerationMatch = ifMetagenerationMatch
-            self.ifMetagenerationNotMatch = ifMetagenerationNotMatch
+        public init(userProject: String? = nil) {
+            self.userProject = userProject
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
-        @Named("pageSize")
-        public var pageSize: Int32?
-        @Named("pageToken")
-        public var pageToken: String?
-        public var prefix: String?
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil, prefix: String? = nil) {
-            self.pageSize = pageSize
-            self.pageToken = pageToken
-            self.prefix = prefix
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Request {
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
+
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var bucket: String?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var customAttributes: [String: String]?
+        public var etag: String?
+        public var eventTypes: [String]?
         public var id: String?
         public var kind: String?
-        public var metageneration: Coder::Coder.Text<Int64>?
-        public var name: String?
-        @Named("rapidCacheConfig")
-        public var rapidCacheConfig: Google.CloudStorage.RapidCacheConfig?
+        public var objectNamePrefix: String?
+        public var payloadFormat: String?
         @Named("selfLink")
         public var selfLink: String?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var topic: String?
 
         public init(
-            bucket: String? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            customAttributes: [String: String]? = nil,
+            etag: String? = nil,
+            eventTypes: [String]? = nil,
             id: String? = nil,
             kind: String? = nil,
-            metageneration: Coder::Coder.Text<Int64>? = nil,
-            name: String? = nil,
-            rapidCacheConfig: Google.CloudStorage.RapidCacheConfig? = nil,
+            objectNamePrefix: String? = nil,
+            payloadFormat: String? = nil,
             selfLink: String? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            topic: String? = nil
         ) {
-            self.bucket = bucket
-            self.createTime = createTime
+            self.customAttributes = customAttributes
+            self.etag = etag
+            self.eventTypes = eventTypes
             self.id = id
             self.kind = kind
-            self.metageneration = metageneration
-            self.name = name
-            self.rapidCacheConfig = rapidCacheConfig
+            self.objectNamePrefix = objectNamePrefix
+            self.payloadFormat = payloadFormat
             self.selfLink = selfLink
-            self.updateTime = updateTime
+            self.topic = topic
         }
     }
 }

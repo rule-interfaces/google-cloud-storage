@@ -1,23 +1,31 @@
 public import Google_CloudStorage_Types
 
-extension Google.CloudStorage.Path.Bucket.ManagedFolder.Iam {
-    public struct TestPermissions: Sendable {
+extension Google.CloudStorage.Path.Bucket {
+    public struct Notification: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
-        package let managedFolder: String
+        package let notification: String
     }
 }
 
-extension Google.CloudStorage.Path.Bucket.ManagedFolder.Iam {
-    public var testPermissions: Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.TestPermissions { .init(contract: contract, bucket: bucket, managedFolder: managedFolder) }
+extension Google.CloudStorage.Path.Bucket {
+    public func notification(_ notification: String) -> Google.CloudStorage.Path.Bucket.Notification { .init(contract: contract, bucket: bucket, notification: notification) }
 }
 
-extension Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.TestPermissions {
-    public func get(permissions: [String], userProject: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.TestIamPermissionsResponse {
-        try await self.contract.buckets.managedFolders.iam.testPermissions.get(
+extension Google.CloudStorage.Path.Bucket.Notification {
+    public func get(userProject: String? = nil, fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Notification {
+        try await self.contract.buckets.notificationConfigs.get(
             bucket: self.bucket,
-            managedFolder: self.managedFolder,
-            GoogleCloudStorageContracts.API.Buckets.ManagedFolders.Iam.TestPermissions.Request.GetQuery(permissions: permissions, userProject: userProject)
+            notification: self.notification,
+            GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.GetQuery(userProject: userProject, fields: fields)
+        )
+    }
+
+    public func delete(userProject: String? = nil) async throws(Google.CloudStorage.Failure) {
+        try await self.contract.buckets.notificationConfigs.delete(
+            bucket: self.bucket,
+            notification: self.notification,
+            GoogleCloudStorageContracts.API.Buckets.NotificationConfigs.Request.DeleteQuery(userProject: userProject)
         )
     }
 }

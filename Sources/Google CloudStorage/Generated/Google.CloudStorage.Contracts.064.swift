@@ -1,10 +1,8 @@
-public import Byte
+public import Coder
 public import Google_CloudStorage_Types
-public import HTTP
-public import HTTP_Router_Reply
 
 extension Google.CloudStorage.Path.Bucket.Object {
-    public struct Download: Sendable {
+    public struct Acl: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
         package let object: String
@@ -12,21 +10,26 @@ extension Google.CloudStorage.Path.Bucket.Object {
 }
 
 extension Google.CloudStorage.Path.Bucket.Object {
-    public var download: Google.CloudStorage.Path.Bucket.Object.Download { .init(contract: contract, bucket: bucket, object: object) }
+    public var acl: Google.CloudStorage.Path.Bucket.Object.Acl { .init(contract: contract, bucket: bucket, object: object) }
 }
 
-extension Google.CloudStorage.Path.Bucket.Object.Download {
-    public func media(
-        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaQuery,
-        _ headers: GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaHeaders
-    ) async throws(Google.CloudStorage.Failure) -> [Byte] {
-        try await self.contract.buckets.objects.download.media(bucket: self.bucket, object: self.object, query, headers).body
+extension Google.CloudStorage.Path.Bucket.Object.Acl {
+    public func list(
+        generation: Coder::Coder.Text<Int64>? = nil,
+        userProject: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ObjectAccessControls {
+        try await self.contract.buckets.objects.acl.list(
+            bucket: self.bucket,
+            object: self.object,
+            GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request.ListQuery(generation: generation, userProject: userProject, fields: fields)
+        )
     }
 
-    public func mediaReply(
-        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaQuery,
-        _ headers: GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaHeaders
-    ) async throws(Google.CloudStorage.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
-        try await self.contract.buckets.objects.download.media(bucket: self.bucket, object: self.object, query, headers)
+    public func create(
+        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request.CreateQuery,
+        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Acl.Request.Create
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.ObjectAccessControl {
+        try await self.contract.buckets.objects.acl.create(bucket: self.bucket, object: self.object, query, request)
     }
 }

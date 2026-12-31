@@ -1,16 +1,9 @@
-public import HTTP
-public import HTTP_Router_Interface
-public import Interface
+public import Google_CloudStorage_Types
 
-extension GoogleCloudStorageContracts {
-    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct API: API.Interface, Sendable {
-        public protocol Interface {
-            var buckets: GoogleCloudStorageContracts.API.Buckets { get }
-            var resumable: GoogleCloudStorageContracts.API.Resumable { get }
-            var projects: GoogleCloudStorageContracts.API.Projects { get }
-        }
+extension Google.CloudStorage {
+    public struct Path: Sendable {
+        package let contract: GoogleCloudStorageContracts.API
+
+        public init(_ api: GoogleCloudStorageContracts.API) { contract = api }
     }
 }
-
-extension GoogleCloudStorageContracts.API: HTTP.Interface {}

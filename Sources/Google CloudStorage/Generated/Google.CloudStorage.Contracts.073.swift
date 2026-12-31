@@ -1,50 +1,80 @@
 public import Coder
 public import Google_CloudStorage_Types
+public import Google_Protocol_Buffers
+public import IETF_RFC_3339
 
-extension Google.CloudStorage.Path.Bucket.SourceObject.MoveTo {
-    public struct DestinationObject: Sendable {
+extension Google.CloudStorage.Path.Bucket {
+    public struct AnywhereCacheId: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
-        package let sourceObject: String
-        package let destinationObject: String
+        package let anywhereCacheId: String
     }
 }
 
-extension Google.CloudStorage.Path.Bucket.SourceObject.MoveTo {
-    public func destinationObject(_ destinationObject: String) -> Google.CloudStorage.Path.Bucket.SourceObject.MoveTo.DestinationObject {
-        .init(contract: contract, bucket: bucket, sourceObject: sourceObject, destinationObject: destinationObject)
-    }
+extension Google.CloudStorage.Path.Bucket {
+    public func anywhereCacheId(_ anywhereCacheId: String) -> Google.CloudStorage.Path.Bucket.AnywhereCacheId { .init(contract: contract, bucket: bucket, anywhereCacheId: anywhereCacheId) }
 }
 
-extension Google.CloudStorage.Path.Bucket.SourceObject.MoveTo.DestinationObject {
-    public func move(
-        ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
-        ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
-        ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        ifSourceGenerationMatch: Coder::Coder.Text<Int64>? = nil,
-        ifSourceGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        ifSourceMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
-        ifSourceMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        projection: GoogleCloudStorageContracts.API.Buckets.Objects.MoveTo.Objects.Request.MoveQuery.Projection? = nil,
-        userProject: String? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
-        try await self.contract.buckets.objects.moveTo.objects.move(
+extension Google.CloudStorage.Path.Bucket.AnywhereCacheId {
+    public func disable(fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCache {
+        try await self.contract.buckets.anywhereCaches.disable(
             bucket: self.bucket,
-            sourceObject: self.sourceObject,
-            destinationObject: self.destinationObject,
-            GoogleCloudStorageContracts.API.Buckets.Objects.MoveTo.Objects.Request.MoveQuery(
-                ifGenerationMatch: ifGenerationMatch,
-                ifGenerationNotMatch: ifGenerationNotMatch,
-                ifMetagenerationMatch: ifMetagenerationMatch,
-                ifMetagenerationNotMatch: ifMetagenerationNotMatch,
-                ifSourceGenerationMatch: ifSourceGenerationMatch,
-                ifSourceGenerationNotMatch: ifSourceGenerationNotMatch,
-                ifSourceMetagenerationMatch: ifSourceMetagenerationMatch,
-                ifSourceMetagenerationNotMatch: ifSourceMetagenerationNotMatch,
-                projection: projection,
-                userProject: userProject
+            anywhereCacheId: self.anywhereCacheId,
+            GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.DisableQuery(fields: fields)
+        )
+    }
+
+    public func get(fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCache {
+        try await self.contract.buckets.anywhereCaches.get(
+            bucket: self.bucket,
+            anywhereCacheId: self.anywhereCacheId,
+            GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.GetQuery(fields: fields)
+        )
+    }
+
+    public func update(
+        fields: String? = nil,
+        admissionPolicy: String? = nil,
+        anywhereCacheId: String? = nil,
+        bucket: String? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        id: String? = nil,
+        ingestOnWrite: Bool? = nil,
+        kind: String? = nil,
+        pendingUpdate: Bool? = nil,
+        selfLink: String? = nil,
+        state: String? = nil,
+        ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        zone: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation {
+        try await self.contract.buckets.anywhereCaches.update(
+            bucket: self.bucket,
+            anywhereCacheId: self.anywhereCacheId,
+            GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.UpdateQuery(fields: fields),
+            GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.Update(
+                admissionPolicy: admissionPolicy,
+                anywhereCacheId: anywhereCacheId,
+                bucket: bucket,
+                createTime: createTime,
+                id: id,
+                ingestOnWrite: ingestOnWrite,
+                kind: kind,
+                pendingUpdate: pendingUpdate,
+                selfLink: selfLink,
+                state: state,
+                ttl: ttl,
+                updateTime: updateTime,
+                zone: zone
             )
+        )
+    }
+
+    public func resume(fields: String? = nil) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCache {
+        try await self.contract.buckets.anywhereCaches.resume(
+            bucket: self.bucket,
+            anywhereCacheId: self.anywhereCacheId,
+            GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.ResumeQuery(fields: fields)
         )
     }
 }

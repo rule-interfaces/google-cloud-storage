@@ -1,242 +1,385 @@
-public import Coder
 import Coder_Macros
 public import Form
-import Form_IETF_RFC_3339
 public import Form_Macros
 public import Google_CloudStorage_Types
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_Form
-import Google_Protocol_Buffers_JSON
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension GoogleCloudStorageContracts.API.Buckets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AnywhereCaches: AnywhereCaches.Interface, Sendable {
+    public struct Acl: Acl.Interface, Sendable {
         public protocol Interface {
-            func disable(bucket: String, anywhereCacheId: String) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCache
-            func get(bucket: String, anywhereCacheId: String) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCache
+            func get(
+                bucket: String,
+                entity: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.GetQuery
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl
+            func replace(
+                bucket: String,
+                entity: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.ReplaceQuery,
+                _ request: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Replace
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl
             func update(
                 bucket: String,
-                anywhereCacheId: String,
-                _ request: GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.Update
-            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation
-            func list(bucket: String, _ query: GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.ListQuery) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCaches
+                entity: String,
+                _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.UpdateQuery,
+                _ request: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Update
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl
+            func delete(bucket: String, entity: String, _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.DeleteQuery) async throws(Google.CloudStorage.Failure)
+            func list(bucket: String, _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.ListQuery) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControls
             func create(
                 bucket: String,
-                _ request: GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.Create
-            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.GoogleLongrunningOperation
-            func resume(bucket: String, anywhereCacheId: String) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.AnywhereCache
+                _ query: GoogleCloudStorageContracts.API.Buckets.Acl.Request.CreateQuery,
+                _ request: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create
+            ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.BucketAccessControl
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches: HTTP.Interface {}
+extension GoogleCloudStorageContracts.API.Buckets.Acl: HTTP.Interface {}
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Disable: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "storage/v1/b"
-        \.bucket
-        "anywhereCaches"
-        \.anywhereCacheId
-        "disable"
-    }
-}
-
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Get: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "storage/v1/b"
         \.bucket
-        "anywhereCaches"
-        \.anywhereCacheId
+        "acl"
+        \.entity
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Acl.Request.GetQuery.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Update: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "storage/v1/b"
+        \.bucket
+        "acl"
+        \.entity
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Acl.Request.ReplaceQuery.self)
+        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.Acl.Request.Replace.self)
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
         "storage/v1/b"
         \.bucket
-        "anywhereCaches"
-        \.anywhereCacheId
-        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.Update.self)
+        "acl"
+        \.entity
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Acl.Request.UpdateQuery.self)
+        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.Acl.Request.Update.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.List: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "storage/v1/b"
+        \.bucket
+        "acl"
+        \.entity
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Acl.Request.DeleteQuery.self)
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "storage/v1/b"
         \.bucket
-        "anywhereCaches"
-        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.ListQuery.self)
+        "acl"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Acl.Request.ListQuery.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Create: HTTP.Operation {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "storage/v1/b"
         \.bucket
-        "anywhereCaches"
-        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request.Create.self)
+        "acl"
+        HTTP.Query.form(GoogleCloudStorageContracts.API.Buckets.Acl.Request.CreateQuery.self)
+        HTTP.Body.json(GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create.self)
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Resume: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "storage/v1/b"
-        \.bucket
-        "anywhereCaches"
-        \.anywhereCacheId
-        "resume"
-    }
-}
-
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches {
+extension GoogleCloudStorageContracts.API.Buckets.Acl {
     public enum Request {}
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
+
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
+
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var bucket: String?
+        public var domain: String?
+        public var email: String?
+        public var entity: String?
+        @Named("entityId")
+        public var entityId: String?
+        public var etag: String?
+        public var id: String?
+        public var kind: String?
+        @Named("projectTeam")
+        public var projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Replace.ProjectTeam?
+        public var role: String?
+        @Named("selfLink")
+        public var selfLink: String?
+
+        public init(
+            bucket: String? = nil,
+            domain: String? = nil,
+            email: String? = nil,
+            entity: String? = nil,
+            entityId: String? = nil,
+            etag: String? = nil,
+            id: String? = nil,
+            kind: String? = nil,
+            projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Replace.ProjectTeam? = nil,
+            role: String? = nil,
+            selfLink: String? = nil
+        ) {
+            self.bucket = bucket
+            self.domain = domain
+            self.email = email
+            self.entity = entity
+            self.entityId = entityId
+            self.etag = etag
+            self.id = id
+            self.kind = kind
+            self.projectTeam = projectTeam
+            self.role = role
+            self.selfLink = selfLink
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
+
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        @Named("admissionPolicy")
-        public var admissionPolicy: String?
-        @Named("anywhereCacheId")
-        public var anywhereCacheId: String?
         public var bucket: String?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var domain: String?
+        public var email: String?
+        public var entity: String?
+        @Named("entityId")
+        public var entityId: String?
+        public var etag: String?
         public var id: String?
-        @Named("ingestOnWrite")
-        public var ingestOnWrite: Bool?
         public var kind: String?
-        @Named("pendingUpdate")
-        public var pendingUpdate: Bool?
+        @Named("projectTeam")
+        public var projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Update.ProjectTeam?
+        public var role: String?
         @Named("selfLink")
         public var selfLink: String?
-        public var state: String?
-        public var ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var zone: String?
 
         public init(
-            admissionPolicy: String? = nil,
-            anywhereCacheId: String? = nil,
             bucket: String? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            domain: String? = nil,
+            email: String? = nil,
+            entity: String? = nil,
+            entityId: String? = nil,
+            etag: String? = nil,
             id: String? = nil,
-            ingestOnWrite: Bool? = nil,
             kind: String? = nil,
-            pendingUpdate: Bool? = nil,
-            selfLink: String? = nil,
-            state: String? = nil,
-            ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            zone: String? = nil
+            projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Update.ProjectTeam? = nil,
+            role: String? = nil,
+            selfLink: String? = nil
         ) {
-            self.admissionPolicy = admissionPolicy
-            self.anywhereCacheId = anywhereCacheId
             self.bucket = bucket
-            self.createTime = createTime
+            self.domain = domain
+            self.email = email
+            self.entity = entity
+            self.entityId = entityId
+            self.etag = etag
             self.id = id
-            self.ingestOnWrite = ingestOnWrite
             self.kind = kind
-            self.pendingUpdate = pendingUpdate
+            self.projectTeam = projectTeam
+            self.role = role
             self.selfLink = selfLink
-            self.state = state
-            self.ttl = ttl
-            self.updateTime = updateTime
-            self.zone = zone
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        @Named("userProject")
+        public var userProject: String?
+
+        public init(userProject: String? = nil) {
+            self.userProject = userProject
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
-        @Named("pageSize")
-        public var pageSize: Int32?
-        @Named("pageToken")
-        public var pageToken: String?
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
-            self.pageSize = pageSize
-            self.pageToken = pageToken
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
         }
     }
 }
 
-extension GoogleCloudStorageContracts.API.Buckets.AnywhereCaches.Request {
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        @Named("userProject")
+        public var userProject: String?
+        public var fields: String?
+
+        public init(userProject: String? = nil, fields: String? = nil) {
+            self.userProject = userProject
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        @Named("admissionPolicy")
-        public var admissionPolicy: String?
-        @Named("anywhereCacheId")
-        public var anywhereCacheId: String?
         public var bucket: String?
-        @Named("createTime")
-        public var createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var domain: String?
+        public var email: String?
+        public var entity: String?
+        @Named("entityId")
+        public var entityId: String?
+        public var etag: String?
         public var id: String?
-        @Named("ingestOnWrite")
-        public var ingestOnWrite: Bool?
         public var kind: String?
-        @Named("pendingUpdate")
-        public var pendingUpdate: Bool?
+        @Named("projectTeam")
+        public var projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create.ProjectTeam?
+        public var role: String?
         @Named("selfLink")
         public var selfLink: String?
-        public var state: String?
-        public var ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        @Named("updateTime")
-        public var updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var zone: String?
 
         public init(
-            admissionPolicy: String? = nil,
-            anywhereCacheId: String? = nil,
             bucket: String? = nil,
-            createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            domain: String? = nil,
+            email: String? = nil,
+            entity: String? = nil,
+            entityId: String? = nil,
+            etag: String? = nil,
             id: String? = nil,
-            ingestOnWrite: Bool? = nil,
             kind: String? = nil,
-            pendingUpdate: Bool? = nil,
-            selfLink: String? = nil,
-            state: String? = nil,
-            ttl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            zone: String? = nil
+            projectTeam: GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create.ProjectTeam? = nil,
+            role: String? = nil,
+            selfLink: String? = nil
         ) {
-            self.admissionPolicy = admissionPolicy
-            self.anywhereCacheId = anywhereCacheId
             self.bucket = bucket
-            self.createTime = createTime
+            self.domain = domain
+            self.email = email
+            self.entity = entity
+            self.entityId = entityId
+            self.etag = etag
             self.id = id
-            self.ingestOnWrite = ingestOnWrite
             self.kind = kind
-            self.pendingUpdate = pendingUpdate
+            self.projectTeam = projectTeam
+            self.role = role
             self.selfLink = selfLink
-            self.state = state
-            self.ttl = ttl
-            self.updateTime = updateTime
-            self.zone = zone
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request.Replace {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProjectTeam: Hashable, Sendable, JSON.Coded {
+        @Named("projectNumber")
+        public var projectNumber: String?
+        public var team: String?
+
+        public init(projectNumber: String? = nil, team: String? = nil) {
+            self.projectNumber = projectNumber
+            self.team = team
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request.Update {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProjectTeam: Hashable, Sendable, JSON.Coded {
+        @Named("projectNumber")
+        public var projectNumber: String?
+        public var team: String?
+
+        public init(projectNumber: String? = nil, team: String? = nil) {
+            self.projectNumber = projectNumber
+            self.team = team
+        }
+    }
+}
+
+extension GoogleCloudStorageContracts.API.Buckets.Acl.Request.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProjectTeam: Hashable, Sendable, JSON.Coded {
+        @Named("projectNumber")
+        public var projectNumber: String?
+        public var team: String?
+
+        public init(projectNumber: String? = nil, team: String? = nil) {
+            self.projectNumber = projectNumber
+            self.team = team
         }
     }
 }

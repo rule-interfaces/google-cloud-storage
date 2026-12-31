@@ -1,34 +1,38 @@
+public import Byte
 public import Coder
 public import Google_CloudStorage_Types
+public import HTTP
+public import HTTP_Router_Reply
 
-extension Google.CloudStorage.Path.Bucket {
-    public struct Object: Sendable {
+extension Google.CloudStorage.Path.Bucket.Object {
+    public struct Download: Sendable {
         package let contract: GoogleCloudStorageContracts.API
         package let bucket: String
         package let object: String
     }
 }
 
-extension Google.CloudStorage.Path.Bucket {
-    public func object(_ object: String) -> Google.CloudStorage.Path.Bucket.Object { .init(contract: contract, bucket: bucket, object: object) }
+extension Google.CloudStorage.Path.Bucket.Object {
+    public var download: Google.CloudStorage.Path.Bucket.Object.Download { .init(contract: contract, bucket: bucket, object: object) }
 }
 
-extension Google.CloudStorage.Path.Bucket.Object {
-    public func get(
+extension Google.CloudStorage.Path.Bucket.Object.Download {
+    public func media(
         generation: Coder::Coder.Text<Int64>? = nil,
         ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
         ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
         ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
         ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        projection: GoogleCloudStorageContracts.API.Buckets.Objects.Request.GetQuery.Projection? = nil,
+        projection: GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaQuery.Projection? = nil,
         restoreToken: String? = nil,
         softDeleted: Bool? = nil,
-        userProject: String? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
-        try await self.contract.buckets.objects.get(
+        userProject: String? = nil,
+        range: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> [Byte] {
+        try await self.contract.buckets.objects.download.media(
             bucket: self.bucket,
             object: self.object,
-            GoogleCloudStorageContracts.API.Buckets.Objects.Request.GetQuery(
+            GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaQuery(
                 generation: generation,
                 ifGenerationMatch: ifGenerationMatch,
                 ifGenerationNotMatch: ifGenerationNotMatch,
@@ -38,71 +42,38 @@ extension Google.CloudStorage.Path.Bucket.Object {
                 restoreToken: restoreToken,
                 softDeleted: softDeleted,
                 userProject: userProject
-            )
-        )
+            ),
+            GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaHeaders(range: range)
+        ).body
     }
 
-    public func replace(
-        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Request.ReplaceQuery,
-        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Request.Replace
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
-        try await self.contract.buckets.objects.replace(bucket: self.bucket, object: self.object, query, request)
-    }
-
-    public func update(
-        _ query: GoogleCloudStorageContracts.API.Buckets.Objects.Request.UpdateQuery,
-        _ request: GoogleCloudStorageContracts.API.Buckets.Objects.Request.Update
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
-        try await self.contract.buckets.objects.update(bucket: self.bucket, object: self.object, query, request)
-    }
-
-    public func delete(
+    public func mediaReply(
         generation: Coder::Coder.Text<Int64>? = nil,
         ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
         ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
         ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
         ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        userProject: String? = nil
-    ) async throws(Google.CloudStorage.Failure) {
-        try await self.contract.buckets.objects.delete(
-            bucket: self.bucket,
-            object: self.object,
-            GoogleCloudStorageContracts.API.Buckets.Objects.Request.DeleteQuery(
-                generation: generation,
-                ifGenerationMatch: ifGenerationMatch,
-                ifGenerationNotMatch: ifGenerationNotMatch,
-                ifMetagenerationMatch: ifMetagenerationMatch,
-                ifMetagenerationNotMatch: ifMetagenerationNotMatch,
-                userProject: userProject
-            )
-        )
-    }
-
-    public func restore(
-        generation: Coder::Coder.Text<Int64>,
-        copySourceAcl: Bool? = nil,
-        ifGenerationMatch: Coder::Coder.Text<Int64>? = nil,
-        ifGenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        ifMetagenerationMatch: Coder::Coder.Text<Int64>? = nil,
-        ifMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
-        projection: GoogleCloudStorageContracts.API.Buckets.Objects.Request.RestoreQuery.Projection? = nil,
+        projection: GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaQuery.Projection? = nil,
         restoreToken: String? = nil,
-        userProject: String? = nil
-    ) async throws(Google.CloudStorage.Failure) -> Google.CloudStorage.Object {
-        try await self.contract.buckets.objects.restore(
+        softDeleted: Bool? = nil,
+        userProject: String? = nil,
+        range: String? = nil
+    ) async throws(Google.CloudStorage.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
+        try await self.contract.buckets.objects.download.media(
             bucket: self.bucket,
             object: self.object,
-            GoogleCloudStorageContracts.API.Buckets.Objects.Request.RestoreQuery(
+            GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaQuery(
                 generation: generation,
-                copySourceAcl: copySourceAcl,
                 ifGenerationMatch: ifGenerationMatch,
                 ifGenerationNotMatch: ifGenerationNotMatch,
                 ifMetagenerationMatch: ifMetagenerationMatch,
                 ifMetagenerationNotMatch: ifMetagenerationNotMatch,
                 projection: projection,
                 restoreToken: restoreToken,
+                softDeleted: softDeleted,
                 userProject: userProject
-            )
+            ),
+            GoogleCloudStorageContracts.API.Buckets.Objects.Download.Request.MediaHeaders(range: range)
         )
     }
 }

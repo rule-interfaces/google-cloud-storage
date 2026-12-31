@@ -82,6 +82,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo.Buckets.Objects
         public var sourceGeneration: Coder::Coder.Text<Int64>?
         @Named("userProject")
         public var userProject: String?
+        public var fields: String?
 
         public init(
             destinationKmsKeyName: String? = nil,
@@ -96,7 +97,8 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo.Buckets.Objects
             ifSourceMetagenerationNotMatch: Coder::Coder.Text<Int64>? = nil,
             projection: GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo.Buckets.Objects.Request.CopyQuery.Projection? = nil,
             sourceGeneration: Coder::Coder.Text<Int64>? = nil,
-            userProject: String? = nil
+            userProject: String? = nil,
+            fields: String? = nil
         ) {
             self.destinationKmsKeyName = destinationKmsKeyName
             self.destinationPredefinedAcl = destinationPredefinedAcl
@@ -111,6 +113,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo.Buckets.Objects
             self.projection = projection
             self.sourceGeneration = sourceGeneration
             self.userProject = userProject
+            self.fields = fields
         }
     }
 }
@@ -182,6 +185,7 @@ extension GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo.Buckets.Objects
         @Named("zonalAvailabilityInfo")
         public var zonalAvailabilityInfo: GoogleCloudStorageContracts.API.Buckets.Objects.CopyTo.Buckets.Objects.Request.Copy.ZonalAvailabilityInfo?
 
+        @inline(never)
         public init(
             acl: [Google.CloudStorage.ObjectAccessControl]? = nil,
             bucket: String? = nil,

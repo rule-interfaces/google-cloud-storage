@@ -65,6 +65,7 @@ extension Google.CloudStorage {
         public var versioning: Google.CloudStorage.Bucket.Versioning?
         public var website: Google.CloudStorage.Bucket.Website?
 
+        @inline(never)
         public init(
             acl: [Google.CloudStorage.BucketAccessControl]? = nil,
             autoclass: Google.CloudStorage.Bucket.Autoclass? = nil,
