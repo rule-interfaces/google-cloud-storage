@@ -4,7 +4,7 @@ An unofficial interface for the Google API. Not affiliated with Google.
 
 The Google Cloud Storage JSON API in Swift, generated from Google's discovery file
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
