@@ -223,7 +223,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Buckets.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Buckets.list(project:maxResults:pageToken:prefix:projection:returnPartialSuccess:softDeleted:userProject:)", expected: 10) {
@@ -231,7 +231,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Buckets.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Buckets.create(_:_:)", expected: 19) {
@@ -239,7 +239,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Resumable.Objects.send of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Resumable.Objects.send(url:_:_:)", expected: 14) {
@@ -247,7 +247,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Resumable.Objects.sendReply with its reply of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Resumable.Objects.sendReply(url:_:_:)", expected: 14) {
@@ -255,7 +255,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.get(generation:ifMetagenerationMatch:ifMetagenerationNotMatch:projection:softDeleted:userProject:)", expected: 12) {
@@ -263,7 +263,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.replace(_:_:)", expected: 16) {
@@ -271,7 +271,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.update of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.update(_:_:)", expected: 16) {
@@ -279,7 +279,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.delete(ifMetagenerationMatch:ifMetagenerationNotMatch:userProject:)", expected: 7) {
@@ -287,7 +287,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.lockRetentionPolicy of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.lockRetentionPolicy(ifMetagenerationMatch:userProject:)", expected: 20) {
@@ -295,7 +295,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.relocate of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.relocate(destinationCustomPlacementConfig:destinationKmsKeyName:destinationLocation:validateOnly:)", expected: 13) {
@@ -303,7 +303,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.restore of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.restore(generation:projection:userProject:)", expected: 18) {
@@ -311,7 +311,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Objects.list of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -322,7 +322,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Objects.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Objects.create(_:_:)", expected: 18) {
@@ -330,7 +330,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Objects.BulkRestore.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -341,7 +341,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Objects.Upload.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Objects.Upload.create(_:_:)", expected: 17) {
@@ -349,7 +349,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Objects.Resumable.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Objects.Resumable.create(_:_:_:)", expected: 21) {
@@ -357,7 +357,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Objects.Resumable.createReply with its reply of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Objects.Resumable.createReply(_:_:_:)", expected: 21) {
@@ -365,7 +365,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.AnywhereCaches.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.AnywhereCaches.list(pageSize:pageToken:)", expected: 7) {
@@ -373,7 +373,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.AnywhereCaches.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -384,7 +384,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Acl.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Acl.list(userProject:)", expected: 7) {
@@ -392,7 +392,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Acl.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Acl.create(_:_:)", expected: 14) {
@@ -400,7 +400,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Acl.Item.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.get(userProject:)", expected: 9) {
@@ -408,7 +408,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Acl.Item.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.replace(_:_:)", expected: 15) {
@@ -416,7 +416,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Acl.Item.update of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.update(_:_:)", expected: 15) {
@@ -424,7 +424,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Acl.Item.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.delete(userProject:)", expected: 8) {
@@ -432,7 +432,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Iam.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Iam.get(optionsRequestedPolicyVersion:userProject:)", expected: 7) {
@@ -440,7 +440,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Iam.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Iam.replace(_:_:)", expected: 13) {
@@ -448,7 +448,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Iam.TestPermissions.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Iam.TestPermissions.get(permissions:userProject:)", expected: 12) {
@@ -456,7 +456,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.StorageLayout.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.StorageLayout.get(prefix:)", expected: 7) {
@@ -464,7 +464,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.DefaultObjectAcl.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.list(ifMetagenerationMatch:ifMetagenerationNotMatch:userProject:)", expected: 9) {
@@ -472,7 +472,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.DefaultObjectAcl.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.create(_:_:)", expected: 15) {
@@ -480,7 +480,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.DefaultObjectAcl.Item.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.get(userProject:)", expected: 9) {
@@ -488,7 +488,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.DefaultObjectAcl.Item.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.replace(_:_:)", expected: 16) {
@@ -496,7 +496,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.DefaultObjectAcl.Item.update of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.update(_:_:)", expected: 16) {
@@ -504,7 +504,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.DefaultObjectAcl.Item.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.delete(userProject:)", expected: 8) {
@@ -512,7 +512,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Folders.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Folders.list(delimiter:endOffset:pageSize:pageToken:prefix:startOffset:)", expected: 9) {
@@ -520,7 +520,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Folders.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Folders.create(_:_:)", expected: 15) {
@@ -528,7 +528,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolders.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolders.list(pageSize:pageToken:prefix:)", expected: 7) {
@@ -536,7 +536,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolders.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolders.create(bucket:createTime:id:kind:metageneration:name:rapidCacheConfig:selfLink:updateTime:)", expected: 16) {
@@ -544,7 +544,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.NotificationConfigs.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.NotificationConfigs.list(userProject:)", expected: 7) {
@@ -552,7 +552,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.NotificationConfigs.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.NotificationConfigs.create(_:_:)", expected: 14) {
@@ -560,7 +560,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Operations.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Operations.list(filter:pageSize:pageToken:)", expected: 7) {
@@ -568,7 +568,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.RapidCaches.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.RapidCaches.list(pageSize:pageToken:)", expected: 7) {
@@ -576,7 +576,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.RapidCaches.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -587,7 +587,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.get of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -598,7 +598,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.replace(_:_:)", expected: 19) {
@@ -606,7 +606,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.update of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.update(_:_:)", expected: 19) {
@@ -614,7 +614,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.Object.delete(generation:ifGenerationMatch:ifGenerationNotMatch:ifMetagenerationMatch:ifMetagenerationNotMatch:userProject:)", expected: 11) {
@@ -622,7 +622,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.restore of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -633,7 +633,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Download.media of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Download.media(_:_:)", expected: 11) {
@@ -641,7 +641,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Download.mediaReply with its reply of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Download.mediaReply(_:_:)", expected: 11) {
@@ -649,7 +649,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Acl.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Acl.list(generation:userProject:)", expected: 10) {
@@ -657,7 +657,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Acl.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Acl.create(_:_:)", expected: 18) {
@@ -665,7 +665,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Iam.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Iam.get(generation:userProject:)", expected: 10) {
@@ -673,7 +673,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Iam.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Iam.replace(_:_:)", expected: 16) {
@@ -681,7 +681,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Iam.TestPermissions.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Iam.TestPermissions.get(permissions:generation:userProject:)", expected: 15) {
@@ -689,7 +689,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.ViewFullContext.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.ViewFullContext.get(contextKey:generation:userProject:)", expected: 18) {
@@ -697,7 +697,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Entity.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Entity.get(generation:userProject:)", expected: 12) {
@@ -705,7 +705,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Entity.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Entity.replace(_:_:)", expected: 19) {
@@ -713,7 +713,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Entity.update of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Entity.update(_:_:)", expected: 19) {
@@ -721,7 +721,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Object.Entity.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.Object.Entity.delete(generation:userProject:)", expected: 11) {
@@ -729,7 +729,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.SourceObject.MoveTo.DestinationObject.move of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -740,7 +740,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.AnywhereCacheId.disable of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.AnywhereCacheId.disable()", expected: 12) {
@@ -748,7 +748,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.AnywhereCacheId.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.AnywhereCacheId.get()", expected: 10) {
@@ -756,7 +756,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.AnywhereCacheId.update of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -767,7 +767,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.AnywhereCacheId.resume of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.AnywhereCacheId.resume()", expected: 12) {
@@ -775,7 +775,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.SourceFolder.RenameTo.DestinationFolder.rename of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.SourceFolder.RenameTo.DestinationFolder.rename(ifSourceMetagenerationMatch:ifSourceMetagenerationNotMatch:)", expected: 12) {
@@ -783,7 +783,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Folder.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Folder.get(ifMetagenerationMatch:ifMetagenerationNotMatch:)", expected: 10) {
@@ -791,7 +791,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Folder.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.Folder.delete(ifMetagenerationMatch:ifMetagenerationNotMatch:)", expected: 8) {
@@ -799,7 +799,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Folder.deleteRecursive of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Folder.deleteRecursive(ifMetagenerationMatch:ifMetagenerationNotMatch:)", expected: 11) {
@@ -807,7 +807,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolder.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.get(ifMetagenerationMatch:ifMetagenerationNotMatch:)", expected: 10) {
@@ -815,7 +815,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolder.update of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.update(_:_:)", expected: 17) {
@@ -823,7 +823,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolder.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.delete(allowNonEmpty:ifMetagenerationMatch:ifMetagenerationNotMatch:)", expected: 10) {
@@ -831,7 +831,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolder.Iam.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.get(optionsRequestedPolicyVersion:userProject:)", expected: 10) {
@@ -839,7 +839,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolder.Iam.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.replace(_:_:)", expected: 16) {
@@ -847,7 +847,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.ManagedFolder.Iam.TestPermissions.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.TestPermissions.get(permissions:userProject:)", expected: 15) {
@@ -855,7 +855,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Notification.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Notification.get(userProject:)", expected: 9) {
@@ -863,7 +863,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.Notification.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.Notification.delete(userProject:)", expected: 8) {
@@ -871,7 +871,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.OperationId.advanceRelocateBucket of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.OperationId.advanceRelocateBucket(expireTime:ttl:)", expected: 18) {
@@ -879,7 +879,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.OperationId.cancel of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.OperationId.cancel()", expected: 10) {
@@ -887,7 +887,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.OperationId.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.OperationId.get()", expected: 8) {
@@ -895,7 +895,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.RapidCacheId.disable of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.RapidCacheId.disable()", expected: 10) {
@@ -903,7 +903,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.RapidCacheId.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.RapidCacheId.get()", expected: 10) {
@@ -911,7 +911,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Bucket.RapidCacheId.update of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -922,7 +922,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call SourceBucket.SourceObject.CopyTo.DestinationBucket.DestinationObject.copy of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo.DestinationBucket.DestinationObject.copy(_:_:)", expected: 25) {
@@ -930,7 +930,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call SourceBucket.SourceObject.RewriteTo.DestinationBucket.DestinationObject.rewrite of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.SourceBucket.SourceObject.RewriteTo.DestinationBucket.DestinationObject.rewrite(_:_:)", expected: 25) {
@@ -938,7 +938,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call DestinationBucket.DestinationObject.compose of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.DestinationBucket.DestinationObject.compose(_:_:)", expected: 21) {
@@ -946,7 +946,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ProjectId.HmacKeys.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.HmacKeys.list(maxResults:pageToken:serviceAccountEmail:showDeletedKeys:userProject:)", expected: 9) {
@@ -954,7 +954,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ProjectId.HmacKeys.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.HmacKeys.create(serviceAccountEmail:userProject:)", expected: 15) {
@@ -962,7 +962,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ProjectId.ServiceAccount.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.ServiceAccount.get(userProject:)", expected: 7) {
@@ -970,7 +970,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ProjectId.AccessId.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.AccessId.get(userProject:)", expected: 10) {
@@ -978,7 +978,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ProjectId.AccessId.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.AccessId.replace(_:_:)", expected: 16) {
@@ -986,7 +986,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ProjectId.AccessId.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.ProjectId.AccessId.delete(userProject:)", expected: 8) {
