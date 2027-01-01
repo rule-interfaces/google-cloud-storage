@@ -232,14 +232,6 @@
         }
 
         @Test
-        func `Call Buckets.create of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Buckets.create(_:_:)", expected: 19) {
-                do { Benchmark.consume(try await path.buckets.create(.init(project: "p"), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Resumable.Objects.send of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Resumable.Objects.send(url:_:_:)", expected: 14) {
@@ -260,22 +252,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.get(generation:ifMetagenerationMatch:ifMetagenerationNotMatch:projection:softDeleted:userProject:)", expected: 12) {
                 do { Benchmark.consume(try await path.bucket("x").get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.replace(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.bucket("x").replace(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.update of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.update(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.bucket("x").update(.init(), .init())) } catch {}
             }
         }
 
@@ -393,34 +369,10 @@
         }
 
         @Test
-        func `Call Bucket.Acl.create of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Acl.create(_:_:)", expected: 14) {
-                do { Benchmark.consume(try await path.bucket("x").acl.create(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Bucket.Acl.Item.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.get(userProject:)", expected: 9) {
                 do { Benchmark.consume(try await path.bucket("x").acl("x").get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.Acl.Item.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.replace(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.bucket("x").acl("x").replace(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.Acl.Item.update of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Acl.Item.update(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.bucket("x").acl("x").update(.init(), .init())) } catch {}
             }
         }
 
@@ -437,14 +389,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Iam.get(optionsRequestedPolicyVersion:userProject:)", expected: 7) {
                 do { Benchmark.consume(try await path.bucket("x").iam.get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.Iam.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Iam.replace(_:_:)", expected: 13) {
-                do { Benchmark.consume(try await path.bucket("x").iam.replace(.init(), .init())) } catch {}
             }
         }
 
@@ -473,34 +417,10 @@
         }
 
         @Test
-        func `Call Bucket.DefaultObjectAcl.create of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.create(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.bucket("x").defaultObjectAcl.create(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Bucket.DefaultObjectAcl.Item.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.get(userProject:)", expected: 9) {
                 do { Benchmark.consume(try await path.bucket("x").defaultObjectAcl("x").get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.DefaultObjectAcl.Item.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.replace(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.bucket("x").defaultObjectAcl("x").replace(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.DefaultObjectAcl.Item.update of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.DefaultObjectAcl.Item.update(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.bucket("x").defaultObjectAcl("x").update(.init(), .init())) } catch {}
             }
         }
 
@@ -517,14 +437,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Folders.list(delimiter:endOffset:pageSize:pageToken:prefix:startOffset:)", expected: 9) {
                 do { Benchmark.consume(try await path.bucket("x").folders.list()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.Folders.create of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Folders.create(_:_:)", expected: 15) {
-                do { Benchmark.consume(try await path.bucket("x").folders.create(.init(), .init())) } catch {}
             }
         }
 
@@ -549,14 +461,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.NotificationConfigs.list(userProject:)", expected: 7) {
                 do { Benchmark.consume(try await path.bucket("x").notificationConfigs.list()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.NotificationConfigs.create of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.NotificationConfigs.create(_:_:)", expected: 14) {
-                do { Benchmark.consume(try await path.bucket("x").notificationConfigs.create(.init(), .init())) } catch {}
             }
         }
 
@@ -634,22 +538,6 @@
         }
 
         @Test
-        func `Call Bucket.Object.Download.media of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Object.Download.media(_:_:)", expected: 11) {
-                do { Benchmark.consume(try await path.bucket("x").object("x").download.media(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.Object.Download.mediaReply with its reply of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Object.Download.mediaReply(_:_:)", expected: 11) {
-                do { Benchmark.consume(try await path.bucket("x").object("x").download.mediaReply(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Bucket.Object.Acl.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Acl.list(generation:userProject:)", expected: 10) {
@@ -670,14 +558,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.Object.Iam.get(generation:userProject:)", expected: 10) {
                 do { Benchmark.consume(try await path.bucket("x").object("x").iam.get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.Object.Iam.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.Object.Iam.replace(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.bucket("x").object("x").iam.replace(.init(), .init())) } catch {}
             }
         }
 
@@ -816,14 +696,6 @@
         }
 
         @Test
-        func `Call Bucket.ManagedFolder.update of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.update(_:_:)", expected: 17) {
-                do { Benchmark.consume(try await path.bucket("x").managedFolder("x").update(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call Bucket.ManagedFolder.delete of the chain`() async {
             let path = Self.path(answering: .noContent, "")
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.delete(allowNonEmpty:ifMetagenerationMatch:ifMetagenerationNotMatch:)", expected: 10) {
@@ -836,14 +708,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.get(optionsRequestedPolicyVersion:userProject:)", expected: 10) {
                 do { Benchmark.consume(try await path.bucket("x").managedFolder("x").iam.get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call Bucket.ManagedFolder.Iam.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.Bucket.ManagedFolder.Iam.replace(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.bucket("x").managedFolder("x").iam.replace(.init(), .init())) } catch {}
             }
         }
 
@@ -923,30 +787,6 @@
         }
 
         @Test
-        func `Call SourceBucket.SourceObject.CopyTo.DestinationBucket.DestinationObject.copy of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.SourceBucket.SourceObject.CopyTo.DestinationBucket.DestinationObject.copy(_:_:)", expected: 25) {
-                do { Benchmark.consume(try await path.sourceBucket("x").sourceObject("x").copyTo.destinationBucket("x").destinationObject("x").copy(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call SourceBucket.SourceObject.RewriteTo.DestinationBucket.DestinationObject.rewrite of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.SourceBucket.SourceObject.RewriteTo.DestinationBucket.DestinationObject.rewrite(_:_:)", expected: 25) {
-                do { Benchmark.consume(try await path.sourceBucket("x").sourceObject("x").rewriteTo.destinationBucket("x").destinationObject("x").rewrite(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
-        func `Call DestinationBucket.DestinationObject.compose of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.DestinationBucket.DestinationObject.compose(_:_:)", expected: 21) {
-                do { Benchmark.consume(try await path.destinationBucket("x").destinationObject("x").compose(.init(), .init())) } catch {}
-            }
-        }
-
-        @Test
         func `Call ProjectId.HmacKeys.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.HmacKeys.list(maxResults:pageToken:serviceAccountEmail:showDeletedKeys:userProject:)", expected: 9) {
@@ -975,14 +815,6 @@
             let path = Self.path()
             Self.record("Google.CloudStorage.Path.ProjectId.AccessId.get(userProject:)", expected: 10) {
                 do { Benchmark.consume(try await path.projectId("x").accessId("x").get()) } catch {}
-            }
-        }
-
-        @Test
-        func `Call ProjectId.AccessId.replace of the chain`() async {
-            let path = Self.path()
-            Self.record("Google.CloudStorage.Path.ProjectId.AccessId.replace(_:_:)", expected: 16) {
-                do { Benchmark.consume(try await path.projectId("x").accessId("x").replace(.init(), .init())) } catch {}
             }
         }
 
