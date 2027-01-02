@@ -13,6 +13,19 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Google CloudStorage HTTP Client", package: "google-cloud-storage")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Google CloudStorage Test Support", package: "google-cloud-storage")`
 
+## Start
+
+Uploads and downloads of an object, with the whole chain from `Google.CloudStorage.Path(api)`:
+
+- at once: `.bucket("b").objects.upload.create(.init(name: "a.txt"), .init(bytes, as: type))`;
+- at once with its metadata: `.bucket("b").objects.upload.multipart(query, .init(root: metadata, media: .init(type: type, content: bytes)))`;
+- resumable: `.bucket("b").objects.resumable.createReply(query, headers, metadata)` gives the session's address in `headers.location`, and `.resumable.objects.send(url:_:_:)` sends a part with `Content-Range`. The reply is the object once the upload is whole, and before that status 308 with the header `Range`, which says what Google has. A request with no bytes and `Content-Range: bytes */<total>` asks how far an upload got;
+- download: `.bucket("b").object("a.txt").download.media(query, .init(range: "bytes=0-1023"))`.
+
+Nothing is written by hand for these: each is generated, from the reading of the description's `mediaUpload` and `supportsMediaDownload`.
+
+`swift run --traits Generator "Google CloudStorage Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
+
 ## Products
 
 - `Google CloudStorage` (library)
@@ -226,19 +239,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - The XML API, and signed URLs.
 - Signing in: the client takes an access token, and [google-identity](https://github.com/rule-interfaces/google-identity) gives one.
 
-Uploads and downloads of an object, with the whole chain from `Google.CloudStorage.Path(api)`:
-
-- at once: `.bucket("b").objects.upload.create(.init(name: "a.txt"), .init(bytes, as: type))`;
-- at once with its metadata: `.bucket("b").objects.upload.multipart(query, .init(root: metadata, media: .init(type: type, content: bytes)))`;
-- resumable: `.bucket("b").objects.resumable.createReply(query, headers, metadata)` gives the session's address in `headers.location`, and `.resumable.objects.send(url:_:_:)` sends a part with `Content-Range`. The reply is the object once the upload is whole, and before that status 308 with the header `Range`, which says what Google has. A request with no bytes and `Content-Range: bytes */<total>` asks how far an upload got;
-- download: `.bucket("b").object("a.txt").download.media(query, .init(range: "bytes=0-1023"))`.
-
-Nothing is written by hand for these: each is generated, from the reading of the description's `mediaUpload` and `supportsMediaDownload`.
-
 ## Notice
 
 This package is independent of Google: it is not made, checked or endorsed by the company.
 
 The files in the `Generated` folders are written by [rule-codes/openapi](https://github.com/rule-codes/openapi) from `Tests/Fixtures/openapi.json`, which [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery) makes from Google's own description of the API. That description, `Tests/Fixtures/discovery.json`, is [`discoveries/storage.v1.json`](https://github.com/googleapis/discovery-artifact-manager/blob/master/discoveries/storage.v1.json) of googleapis/discovery-artifact-manager, unchanged by us. The weekly update copies it again, so the history of the file says when its copy was made. It keeps its own licence, Apache 2.0 (`Tests/Fixtures/LICENSE`); the AGPL and the commercial licence cover only what we add.
-
-`swift run --traits Generator "Google CloudStorage Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
